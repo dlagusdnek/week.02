@@ -1,0 +1,29 @@
+// C++ code
+//
+const int redPin = 7; //핀번호 변수명 저장
+const int bluePin = 4;
+const int greenPin = 2;
+
+void setup() {
+  pinMode(redPin, OUTPUT);
+  pinMode(bluePin, OUTPUT);
+  pinMode(greenPin, OUTPUT); //pinMode(핀번호, 모드) #핀의 입출력모드 설정
+}
+
+void loop() {
+  digitalWrite(redPin, HIGH); //digitalWrite(핀, high or low)
+  delay(100);
+  digitalWrite(redPin, LOW);
+  delay(1);
+  
+  digitalWrite(bluePin, HIGH); //digitalWrite(핀, high or low)
+  delay(100);
+  digitalWrite(bluePin, LOW);
+  delay(1);
+  
+  digitalWrite(greenPin, HIGH); //digitalWrite(핀, high or low)
+  delay(100);
+  digitalWrite(greenPin, LOW);
+  delay(1);
+  
+}
