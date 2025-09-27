@@ -1,0 +1,49 @@
+// C++ code
+
+// 핀 설정
+const int trigPin = 5; 
+const int echoPin = 4;  
+const int ledPin  = 2;  
+
+
+const int ON_T  = 10;
+const int OFF_T = 12;
+bool ledState = false;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+
+  Serial.begin(115200);  
+}
+
+void loop() {
+ 
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  
+  long duration = pulseIn(echoPin, HIGH, 30000UL); 
+  
+  long distance = duration / 58;
+
+  
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+ 
+  if (!ledState && distance > 0 && distance <= ON_T) {
+  ledState = true;
+}
+else if (ledState && (distance < 0 || distance >= OFF_T)) {
+  ledState = false;
+}
+digitalWrite(ledPin, ledState ? HIGH : LOW);
+
+  delay(500); 
+}
